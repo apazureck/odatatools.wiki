@@ -94,6 +94,8 @@ DO NOT DELETE THIS IN ORDER TO UPDATE YOUR SERVICE
 
 You always can modify the header and re-update your service. You can use the `#ODATATOOLSOPTIONS ... #ODATATOOLSOPTIONSEND` section to do so.
 
+The options are saved as json and stored at the top of the generated file.
+
 * `modularity:` can be set to `"Ambient"` or `"Modular"` to create ambient or modular versions. Ambient versions are used for browsers and modular versions can be used for example node.js applications or asynchronous module loading.
 * `source:` is the full url used by odatatools to request the metadata from your service, so $metadata is always given at the end of the string. If you are not using the create commands you always have to give the full url.
 * `requestOptions:` allows to set additional options. The generators are using the `request` module for node.js. You can use all options provided there:
