@@ -62,7 +62,7 @@ let result = await comm.Addresses.OrderBy("Street").Skip(1).Top(2).Get();
 
 will resolve in this request:
 
-`GET http://localhost:2200/moviedb/Addresses?$orderby=Street&$skip=1&top=2`
+`GET http://localhost:2200/moviedb/Addresses?$orderby=Street&$skip=1&$top=2`
 
 For complex requests, which are not covered by this method chaining you can use the `Custom()` method:
 
