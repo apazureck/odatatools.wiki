@@ -71,12 +71,58 @@ let comm = new MovieProxy("http://localhost:2200/moviedb", "Testproxy");
 let result = comm.Addresses.Custom("$orderby=Street&$skip=1&top=2").Get();
 ```
 
+**Supported Options:**
+
+* Select
+* OrderBy
+* Top
+* Skip
+* Filter
+* Expand
+* Search
+* Custom
+
 ## Post
+
+Post will add a new entry to your dataset. 
+
+```typescript
+let comm = new MovieProxy("http://localhost:2200/moviedb", "Testproxy");
+let result = await comm.Addresses.Post({ ... });
+```
 
 ## Put
 
+Put will replace an entry in your dataset and return the added value. The updated value will not be returned.
+
+```typescript
+let comm = new MovieProxy("http://localhost:2200/moviedb", "Testproxy");
+let result = await comm.Addresses.Put({ ... });
+```
+
 ## Patch
+
+Patch will update the changes in an entry of your dataset. The updated value will not be returned.
+
+```typescript
+let comm = new MovieProxy("http://localhost:2200/moviedb", "Testproxy");
+let result = await comm.Addresses.Patch({ ... });
+```
 
 ## Delete
 
+Delete will remove a value in your dataset. The value will not be returned.
+
+```typescript
+let comm = new MovieProxy("http://localhost:2200/moviedb", "Testproxy");
+let result = await comm.Addresses.Delete({ ... });
+```
+
 ## Count
+
+Count will return the count of the entry in your dataset. This method can be combined with query options.
+
+```typescript
+let comm = new MovieProxy("http://localhost:2200/moviedb", "Testproxy");
+let result = await comm.Addresses.Count();
+```
