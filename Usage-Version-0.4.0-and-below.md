@@ -1,3 +1,5 @@
+> This page is saved for legacy reasons. Please do not use this version anymore. It is not supported and upcoming features will not be included here.
+
 ## Get and update Interfaces from oData service
 
 Open up a new file and name it with ending '.ts'. Just press `CTRL+SHIFT+P` (Linux and Windows) `CMD+SHIFT+P` on Mac OS and type "*odata*". The commands will show up. The example animation below shows the generation of interfaces for the [northwind service](http://services.odata.org/V4/Northwind/Northwind.svc/) (V4.0). When generating the interfaces for the first time you have to specify the service URL with or without `$metadata` at the end.
