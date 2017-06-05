@@ -25,16 +25,49 @@ let result = await comm.Addresses.Get();
 
 ```typescript
 let comm = new MovieProxy("http://localhost:2200/moviedb", "Testproxy");
-  let result = comm.Addresses.Get().then((val) => {
-    // Your callback here
-  });
+let result = comm.Addresses.Get().then((val) => {
+  // Your callback here
+});
 ```
 
-This works for all methods. 
+This works for all methods. It will result in this odata request:
 
-### Single entry
+`GET http://localhost:2200/moviedb/Addresses`
+
+### Single entry by key
+
+To get a single entry just use the `.Get(<yourkey>)` method overload.
+
+```typescript
+let comm = new MovieProxy("http://localhost:2200/moviedb", "Testproxy");
+let result = await comm.Addresses.Get("1");
+```
+
+This will result in this query:
+
+`GET http://localhost:2200/moviedb/Addresses(1)`
 
 ### Query Options
+
+To append query options to your odata request a linq-like syntax using method chaining is provided. The request has to be placed between the entity set and the corresponding `.Get()`, `.Get(<key>)` or `.Count()` method calls.
+
+For example:
+
+```typescript
+let comm = new MovieProxy("http://localhost:2200/moviedb", "Testproxy");
+let result = await comm.Addresses.OrderBy("Street").Skip(1).Top(2).Get();
+```
+
+will resolve in this request:
+
+`GET http://localhost:2200/moviedb/Addresses?$orderby=Street&$skip=1&top=2`
+
+For complex requests, which are not covered by this method chaining you can use the `Custom()` method:
+
+```typescript
+let comm = new MovieProxy("http://localhost:2200/moviedb", "Testproxy");
+let result = comm.Addresses.Custom("$orderby=Street&$skip=1&top=2").Get();
+```
 
 ## Post
 
@@ -43,3 +76,5 @@ This works for all methods.
 ## Patch
 
 ## Delete
+
+## Count
