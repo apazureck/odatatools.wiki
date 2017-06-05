@@ -1,3 +1,5 @@
+> Work in progress - Will be updated
+
 ## ES6 async await shim for ES5/3
 
 Since typescript 2.1 an [async await shim is supported](https://blog.mariusschulz.com/2016/12/09/typescript-2-1-async-await-for-es3-es5). These settings in `tsconfig.json` worked for me so far:
