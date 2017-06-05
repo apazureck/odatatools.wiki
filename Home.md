@@ -26,6 +26,7 @@ declare namespace ODataTestService.Models {
     export interface Movie {
         Id: Edm.Int32;
         LenderId: Edm.Int32;
+        ...
 ```
 
 ## Create Proxy Client
